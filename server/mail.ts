@@ -9,6 +9,7 @@ export interface EMailOptions {
     subject: string;
     text?: string;
     html?: string;
+    headers?: Record<string, string>;
 }
 
 export class EMailTransporter {
@@ -87,6 +88,7 @@ export class EMailTransporter {
                 subject: options.subject,
                 text: options.text,
                 html: options.html,
+                headers: options.headers,
             }, (err, info) => {
                     if (err) {
                         reject(err);

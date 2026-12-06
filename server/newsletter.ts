@@ -119,23 +119,32 @@ export function confirm(req: Request, res: Response) {
 }
 
 export function unsubscribe(req: Request, res: Response) {
-    if (!req.body.token) {
+    // Token and type are in the query, as required by
+    // one-click unsubscribe (RFC 8058)
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    if (!token) {
         throw new utils.HTTPError(400);
     }
 
-    let subscriber = getSubscriber(req.body.token);
+    const unsubscribeFrom = parseInt(String(req.query.type), 10) || 3;
+
+    let subscriber = getSubscriber(token);
     if (!subscriber) {
         throw new utils.HTTPError(404);
     }
 
-    const unsubscribeFrom = req.body.type || 0xFF
-
     const newSubscribedTo = subscriber.subscribedTo & ~unsubscribeFrom;
     if (newSubscribedTo)
-        db.run("UPDATE subscriber SET subscribedTo = ? WHERE token = ?", newSubscribedTo, req.body.token);
+        db.run("UPDATE subscriber SET subscribedTo = ? WHERE token = ?", newSubscribedTo, token);
     else
-        db.run("DELETE FROM subscriber WHERE token = ?", req.body.token);
+        db.run("DELETE FROM subscriber WHERE token = ?", token);
     res.sendStatus(200);
+}
+
+// GET on the one-click URI must not unsubscribe (RFC 8058). Redirect to confirmation page.
+export function unsubscribe_page_redirect(req: Request, res: Response) {
+    const token = typeof req.query.token === "string" ? req.query.token : "";
+    res.redirect("/newsletter?unsubscribe=1&token=" + encodeURIComponent(token));
 }
 
 export function api_get_status(req: Request, res: Response) {
@@ -253,7 +262,13 @@ export async function send_from_queue() {
             replyTo: "hallo@improglycerin.de",
             subject: mail.subject,
             html: mail.html,
-            text: mail.text
+            text: mail.text,
+            headers: mail.unsubscribe_one_click
+                ? {
+                    "List-Unsubscribe": `<${mail.unsubscribe_one_click}>`,
+                    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+                }
+                : undefined
         });
 
         logger.info(`${log_message} - '${smtp_response}'`)
@@ -352,6 +367,7 @@ function build_newsletter(workshops_to_send: ExtendedWorkshop[], subscriber: Sub
         : utils.config.base_url + "/public/img/improglycerin_logo.jpg";
 
     const unsubscribe = utils.config.base_url + "/newsletter?unsubscribe=1&token=" + subscriber.token;
+    const unsubscribe_one_click = utils.config.base_url + "/api/newsletter/unsubscribe?token=" + subscriber.token + "&type=3";
     const workshops_for_subscriber = workshops_to_send.map(workshop => ({
         ...workshop,
         website: `${utils.config.base_url}/workshop/${workshop.id}?token=${subscriber.token}`,
@@ -399,6 +415,7 @@ function build_newsletter(workshops_to_send: ExtendedWorkshop[], subscriber: Sub
         subject,
         text,
         html,
+        unsubscribe_one_click,
     };
 }
 
@@ -418,6 +435,7 @@ function build_confirm_mail(subscriber: SubscriberLike) {
         subject: "Improtheater Frankfurt Newsletterbestätigung",
         text: `Liebe/r ${subscriber.name},\nvielen Dank für die Bestellung unseres Newsletters, in dem Du zukünftig über unsere Workshops, unsere Jams und unsere Shows informiert wirst.\nBitte bestätige durch Klick auf diesen Link, dass Du unseren tollen Newsletter erhalten möchtest: ${link}`,
         html,
+        unsubscribe_one_click: undefined,
     };
 }
 

@@ -72,7 +72,7 @@ async function unsubscribe(event) {
         }
         // Send request
         const token = document.getElementById("newsletter-subscriber-token").innerText;
-        await request.post("/api/newsletter/unsubscribe", { token, type });
+        await request.post(`/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}&type=${type}`);
         document.getElementById("newsletter-unsubscribe").style.display = "none";
         document.getElementById("newsletter-unsubscribe-success").style.removeProperty("display");
     } catch(e) {

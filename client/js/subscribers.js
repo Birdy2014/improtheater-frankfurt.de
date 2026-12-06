@@ -19,7 +19,7 @@ async function subscribers_remove(token, name) {
     try {
         if (!await show_confirm_message(`Soll ${name} wirklich vom Newsletter abgemeldet werden?`))
             return;
-        await request.post("/api/newsletter/unsubscribe", { token });
+        await request.post(`/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}&type=3`);
         document.querySelector(`#subscriber-${token}`).remove();
         show_message(MESSAGE_SUCCESS, `${name} wurde entfernt.`);
     } catch(err) {
