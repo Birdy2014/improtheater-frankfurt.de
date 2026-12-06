@@ -1,69 +1,60 @@
 include ../includes/utils.pug
 
 doctype html
-html
+html(lang="de")
     head
         title Improtheater Frankfurt Newsletter Bestätigungsmail
         meta(charset="UTF-8")
-        style.
-            body {
-                background-color: white;
-                font-family: Roboto;
-            }
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
 
-            #logo {
-                float: left;
-                width: 235px;
-                margin-top: 20px;
-                margin-bottom: 32px;
-            }
+        <!--[if mso]>
+            style.
+                td, span, h1 {
+                    font-family: Helvetica !important;
+                }
+        <![endif]-->
 
-            #banner {
-                width: 600px;
-            }
-
-            #footer {
-                text-align center;
-                font-size: 14px;
-                color: black;
-                padding-top: 100px;
-                padding-bottom: 20px;
-            }
-
-    body
-        center(style="table-layout:fixed;")
-            table(align="center" style="text-align: center;")
-                tr
-                    td(align="center" style="text-align: center;")
-                        #message-container(style="text-align: left; width: 100%; max-width: 600px;")
-                            img#logo(src="https://improtheater-frankfurt.de/public/img/improtheater_frankfurt_logo.png" height="60")
-                            img#banner(src="https://improtheater-frankfurt.de/public/img/banner-start.jpg" width="600")
-                            h1(style="font-size: 40px; margin-top: 32px; color: #cb092a;") HURRA! WILLKOMMEN!
-                            b Liebe/r #{name}
-                            p.
-                                vielen Dank für die Bestellung unseres Newsletters, in dem Du zukünftig über unsere Workshops, unsere Jams und unsere
-                                Shows informiert wirst.
-                                Bitte bestätige durch Klick auf diesen Link, dass Du unseren tollen Newsletter erhalten möchtest:
-                                #[a(id="link-confirm" href=link style="color: #cb092a;") Newsletter-Anmeldung bestätigen]
-                            p.
-                                Erst bestätigen, dann erhältst Du ihn auch. Selbstverständlich kann er jederzeit bequem wieder abbestellt werden. Am
-                                Ende eines jeden Newsletters befindet sich der Abmeldelink.
-                            p.
-                                Um sicher zu stellen, dass Deine E-Mail-Adresse nicht von einem Fremden bei uns eingetragen wurde, haben wir dieses
-                                doppelte Bestätigungsverfahren (Double-Opt-In) eingerichtet.
-                                Wurde Deine E-Mail-Adresse nicht von Dir eingegeben, ignoriere diese Mail.
-                            b.
-                                So, und jetzt ab die Post!
-                            p(style="white-space: pre-wrap;").
-                                Herzliche Grüße
-                                Dein Team von Improglycerin
-                tr
-                    td#footer(align="center")
-                        a(href="https://improtheater-frankfurt.de/impressum" style="text-decoration: none; color: black;") Impressum
+    body(style="color: #000000; background-color: #ffffff; margin: 0; padding: 0;")
+        table(cellpadding="0" cellspacing="0" width="100%" style="color: #000000; background-color: #ffffff; border-collapse: collapse;")
+            tr
+                td
+                td(width="600")
+                    img(src="https://improtheater-frankfurt.de/public/img/improtheater_frankfurt_logo.png" alt="Improtheater Frankfurt" style="display: block; height: 60px; margin-top: 20px; margin-bottom: 32px;")
+                    img(src="https://improtheater-frankfurt.de/public/img/banner-start.jpg" alt="Improtheater Frankfurt" style="display: block; width: 100%;")
+                    div(style="font-family: Roboto, Helvetica, sans-serif; font-size: 16px; line-height: 1.5;")
+                        h1(style="margin: 32px 0 0; font-size: 40px; line-height: 1.2; color: #cb092a;") HURRA! WILLKOMMEN!
+                        b Liebe/r #{name}
+                        p(style="margin: 16px 0;").
+                            vielen Dank für die Bestellung unseres Newsletters, in dem Du zukünftig über unsere Workshops, unsere Jams und unsere
+                            Shows informiert wirst.
+                            Bitte bestätige durch Klick auf diesen Link, dass Du unseren tollen Newsletter erhalten möchtest:
+                            #[a(id="link-confirm" href=link style="color: #cb092a;") Newsletter-Anmeldung bestätigen]
+                        p(style="margin: 16px 0;").
+                            Erst bestätigen, dann erhältst Du ihn auch. Selbstverständlich kann er jederzeit bequem wieder abbestellt werden. Am
+                            Ende eines jeden Newsletters befindet sich der Abmeldelink.
+                        p(style="margin: 16px 0;").
+                            Um sicher zu stellen, dass Deine E-Mail-Adresse nicht von einem Fremden bei uns eingetragen wurde, haben wir dieses
+                            doppelte Bestätigungsverfahren (Double-Opt-In) eingerichtet.
+                            Wurde Deine E-Mail-Adresse nicht von Dir eingegeben, ignoriere diese Mail.
+                        b.
+                            So, und jetzt ab die Post!
+                        p(style="white-space: pre-wrap; margin: 16px 0;").
+                            Herzliche Grüße
+                            Dein Team von Improglycerin
+                td
+            tr
+                td(height="100")
+            tr
+                td(colspan="3" height="2" style="background-color: #cf0d2b;")
+            tr(style="color: #000000; text-align: center;")
+                td
+                td(style="padding-bottom: 20px; font-family: Roboto, Helvetica, sans-serif; font-size: 14px;")
+                    a(href="https://improtheater-frankfurt.de/impressum" style="text-decoration: none; color: black;") Impressum
+                    = " | "
+                    a(href="https://improtheater-frankfurt.de/datenschutz" style="text-decoration: none; color: black;") Datenschutz
+                    = " | "
+                    a(href="https://improglycerin.de/kontakt/" style="text-decoration: none; color: black;") Kontakt
+                    if subscribedTo == 1 || subscribedTo == 2
                         = " | "
-                        a(href="https://improtheater-frankfurt.de/datenschutz" style="text-decoration: none; color: black;") Datenschutz
-                        = " | "
-                        a(href="https://improglycerin.de/kontakt/" style="text-decoration: none; color: black;") Kontakt
-                        if subscribedTo == 1 || subscribedTo == 2
-                            = " | "
-                            a(href=subscribe style="text-decoration: none; color: black;") #[+newsletterName(~subscribedTo)] abonnieren
+                        a(href=subscribe style="text-decoration: none; color: black;") #[+newsletterName(~subscribedTo)] abonnieren
+                td
