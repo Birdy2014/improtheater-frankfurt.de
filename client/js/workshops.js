@@ -101,6 +101,18 @@ class WorkshopEditor {
                 });
             }
         }
+
+        const sendTimeElement = this.container.querySelector(".edit-send-time");
+        if (sendTimeElement && sendButton) {
+            const onSendTimeElementChange = () => {
+                sendButton.textContent = sendTimeElement.value
+                    ? "Später Senden"
+                    : "Jetzt Senden";
+            };
+
+            sendTimeElement.addEventListener("change", onSendTimeElementChange);
+            onSendTimeElementChange()
+        }
     }
 
     applyInitialState() {
@@ -376,7 +388,7 @@ class WorkshopEditor {
                     const container = document.getElementById("workshop/" + id);
                     if (container) {
                         const sentElement = container.querySelector(".newsletter-sent");
-                        if (sentElement) sentElement.innerText = "BEREITS VERSENDET ";
+                        if (sentElement) sentElement.style.display = "static";
 
                         const publishButton = this.container.querySelector(".edit-publish");
                         if (publishButton) {

@@ -105,15 +105,14 @@ block routeContent
             br
             span.edit-newsletter
                 = "Newsletter: "
-                strong.newsletter-sent
-                    if newsletterSent
-                        = "BEREITS VERSENDET "
-                button.edit-button.edit-send(type="button") Senden
-                = " | "
                 button.edit-button.edit-preview(type="button") Vorschau
                 = " | "
                 button.edit-button.edit-send-test(type="button") Testmail
-                br
-                = "Später senden: "
+                = " | "
                 input.edit-send-time(type="datetime-local")
+                = " "
+                button.edit-button.edit-send(type="button") Jetzt Senden
+                strong.newsletter-sent(style=`display: ${newsletterSent ? "static" : "none"}`)
+                    br
+                    = "BEREITS VERSENDET "
                 .workshop-attachments
