@@ -1,5 +1,5 @@
 import fs from "fs";
-import nodemailer from "nodemailer";
+import { Transporter, createTransport } from "nodemailer";
 import * as utils from "./utils.js";
 import * as logger from "./logger.js"
 
@@ -13,7 +13,7 @@ export interface EMailOptions {
 }
 
 export class EMailTransporter {
-    #transporter: nodemailer.Transporter;
+    #transporter: Transporter;
     #from: string;
     #last_sent_time: number;
 
@@ -37,7 +37,7 @@ export class EMailTransporter {
         })();
 
         this.#from = config.from;
-        this.#transporter = nodemailer.createTransport({
+        this.#transporter = createTransport({
             host: config.host,
             port: config.port,
             secure: config.secure,
@@ -93,7 +93,7 @@ export class EMailTransporter {
                     if (err) {
                         reject(err);
                     } else {
-                        resolve(info.response);
+                        resolve(info.response ?? "");
                     }
                 });
         })
